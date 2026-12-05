@@ -60,7 +60,8 @@ class LinuxMem(Mem):
 
     def __init__(self, pid, fdpath, mem2_off):
         self.pid = pid
-        self.f = open(fdpath, 'rb')
+        # unbuffered: with Python's buffer, reads close to the previous one return stale data
+        self.f = open(fdpath, 'rb', buffering=0)
         st = os.fstat(self.f.fileno())
         self.ident = (st.st_dev, st.st_ino)
         self.mem2 = mem2_off
