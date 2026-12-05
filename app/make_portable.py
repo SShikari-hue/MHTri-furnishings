@@ -28,7 +28,7 @@ def strip(src):
 
 def raw(text):
     assert "'''" not in text and not text.endswith('\\')
-    return "r'''" + text + "'''"
+    return "r'''" + text + "\n'''"                   # newline: a text ending in a quote would break the literal
 
 
 def main():

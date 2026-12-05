@@ -139,7 +139,8 @@ def view(s, D, lang='en'):
         offer_list = []
         for g in range(NSLOT):
             offer_list.append([{'items': [(item(i), q) for i, q in o['items']], 'pts': o['pts'], 'bonus': o['bonus'], 'bonus_to': gname(o['bto']) if o['bonus'] else None} for o in offers(D, s['seed10'][g], g, NSLOT, bk, bs)])
-    return {'research': research, 'genres': genres, 'duplicates': dups, 'offers': offer_list}''',
+    return {'research': research, 'genres': genres, 'duplicates': dups, 'offers': offer_list}
+''',
     'dolphin_save': r'''import glob, os, re, struct, sys, time
 SAVE_SIZE = 81920
 SLOT_BASE, SLOT_SIZE = (72, 24576)
@@ -291,7 +292,8 @@ def short_path(p, keep=3):
     return p if len(parts) <= keep + 1 else os.sep.join(['…'] + parts[-keep:])
 
 def fmt_time(t):
-    return time.strftime('%d/%m %H:%M', time.localtime(t))''',
+    return time.strftime('%d/%m %H:%M', time.localtime(t))
+''',
     'dolphin_mem': r'''import os, struct, sys
 MEM1_SIZE, MEM2_SIZE = (25165824, 67108864)
 MEM1_REGION = 33554432
@@ -335,7 +337,7 @@ class LinuxMem(Mem):
 
     def __init__(self, pid, fdpath, mem2_off):
         self.pid = pid
-        self.f = open(fdpath, 'rb')
+        self.f = open(fdpath, 'rb', buffering=0)
         st = os.fstat(self.f.fileno())
         self.ident = (st.st_dev, st.st_ino)
         self.mem2 = mem2_off
@@ -602,7 +604,8 @@ if __name__ == '__main__':
     m = attach()
     if not m:
         sys.exit('Dolphin con Monster Hunter Tri non trovato')
-    print(m.game, m.region, m.how)''',
+    print(m.game, m.region, m.how)
+''',
 }
 for _name, _src in _EMBEDDED.items():
     _mod = _types.ModuleType(_name)
@@ -615,7 +618,8 @@ import furnishings_core as fc
 import dolphin_mem as dm
 import dolphin_save as ds
 
-DATA = json.loads(r'''{"genres":[{"en":"Crafts"},{"en":"Art"},{"en":"Sculpture"},{"en":"Curios"}],"furn":[[{"en":"Kelbi Horn Objet"},{"en":"Twstd Horn Objet"},{"en":"MohranFang Objet"},{"en":"Piggie"},{"en":"Eggie Piggie"},{"en":"Rath Piggie"}],[{"en":"Sandstone Plant"},{"en":"Marshland Plant"},{"en":"Snowflake Plant"},{"en":"Prismshroom Lamp"},{"en":"Qurupeco Lamp"},{"en":"Sirensea Lamp"}],[{"en":"Oceanic Fountain"},{"en":"Bubbly Fountain"},{"en":"Magma Fountain"},{"en":"Iron Figure"},{"en":"Machalite Figure"},{"en":"Dragonite Figure"}],[{"en":"Model Sandskiff"},{"en":"Model Airship"},{"en":"Model Piggieship"},{"en":"Guildie (Red)"},{"en":"Guildie (Green)"},{"en":"Guildie (Blue)"}]],"goods":[{"items":[[153,2]],"pts":20},{"items":[[99,2]],"pts":20},{"items":[[151,2]],"pts":20},{"items":[[564,1]],"pts":20},{"items":[[337,1]],"pts":20},{"items":[[321,2]],"pts":30},{"items":[[306,2]],"pts":30},{"items":[[149,1]],"pts":30},{"items":[[327,2]],"pts":30},{"items":[[447,2]],"pts":30},{"items":[[328,1]],"pts":35},{"items":[[154,1]],"pts":35},{"items":[[150,1]],"pts":40},{"items":[[338,1]],"pts":40},{"items":[[341,2]],"pts":40},{"items":[[140,2]],"pts":40},{"items":[[602,1]],"pts":40},{"items":[[227,1]],"pts":40},{"items":[[450,1]],"pts":50},{"items":[[564,4]],"pts":50},{"items":[[550,1]],"pts":50},{"items":[[421,1]],"pts":60},{"items":[[420,1]],"pts":60},{"items":[[293,1]],"pts":60},{"items":[[275,1]],"pts":60},{"items":[[330,1],[107,1]],"pts":30},{"items":[[100,2],[354,1]],"pts":35},{"items":[[305,2],[304,2]],"pts":35},{"items":[[563,1],[136,2]],"pts":35},{"items":[[560,1],[562,2]],"pts":40},{"items":[[400,1],[145,2]],"pts":40},{"items":[[322,1],[119,2]],"pts":40},{"items":[[149,1],[137,2]],"pts":40},{"items":[[544,1],[154,1]],"pts":45},{"items":[[448,2],[447,2]],"pts":45},{"items":[[101,2],[100,2]],"pts":45},{"items":[[104,2],[214,1]],"pts":50},{"items":[[150,1],[120,1]],"pts":50},{"items":[[550,1],[552,1]],"pts":50}],"items":{"99":{"en":"Iron Ore"},"100":{"en":"Earth Crystal"},"101":{"en":"Machalite Ore"},"104":{"en":"Pelagicite Ore"},"107":{"en":"Ice Crystal"},"119":{"en":"Gluehopper"},"120":{"en":"Killer Beetle"},"136":{"en":"Hot Pepper"},"137":{"en":"Cactus Flower"},"140":{"en":"Unknown Skull"},"145":{"en":"Exciteshroom"},"149":{"en":"Black Pearl"},"150":{"en":"Jumbo Pearl"},"151":{"en":"Broken Shell"},"153":{"en":"Monster Bone S"},"154":{"en":"Monster Bone M"},"214":{"en":"Glutton Tuna"},"227":{"en":"Saturnian"},"275":{"en":"Rathian Shell"},"293":{"en":"Poison Sac"},"304":{"en":"Bird Wyvern Fang"},"305":{"en":"Jaggi Hide"},"306":{"en":"Jaggi Scale"},"321":{"en":"Hydro Hide"},"322":{"en":"Immature Sponge"},"327":{"en":"Armor Sphere"},"328":{"en":"Armor Sphere+"},"330":{"en":"Warm Pelt"},"337":{"en":"Kelbi Horn"},"338":{"en":"Blue Kelbi Horn"},"341":{"en":"Monster Fluid"},"354":{"en":"Snakebee Larva"},"400":{"en":"Altaroth Stomach"},"420":{"en":"King's Frill"},"421":{"en":"Fertile Mud"},"447":{"en":"Aquaglow Jewel"},"448":{"en":"Sunspire Jewel"},"450":{"en":"Lazurite Jewel"},"544":{"en":"Rhenoplos Shell"},"550":{"en":"Sleep Sac"},"552":{"en":"Baggi Hide"},"560":{"en":"Big Fin"},"562":{"en":"Sharpened Fang"},"563":{"en":"Velvety Hide"},"564":{"en":"Giggi Stinger"},"602":{"en":"Sharqskin"}},"dice":[[30,20,50,-5,20,-10,0,0],[25,30,45,-5,30,-15,0,0],[25,10,30,5,45,-5,0,0],[25,20,30,10,45,-10,0,0],[100,0,100,0,100,0,0,0],[20,5,60,0,20,-5,0,0]],"bonus_kind":[[[60,0],[20,1],[10,2],[0,3],[10,4]],[[50,0],[20,1],[10,2],[10,3],[10,4]]]}''')
+DATA = json.loads(r'''{"genres":[{"en":"Crafts"},{"en":"Art"},{"en":"Sculpture"},{"en":"Curios"}],"furn":[[{"en":"Kelbi Horn Objet"},{"en":"Twstd Horn Objet"},{"en":"MohranFang Objet"},{"en":"Piggie"},{"en":"Eggie Piggie"},{"en":"Rath Piggie"}],[{"en":"Sandstone Plant"},{"en":"Marshland Plant"},{"en":"Snowflake Plant"},{"en":"Prismshroom Lamp"},{"en":"Qurupeco Lamp"},{"en":"Sirensea Lamp"}],[{"en":"Oceanic Fountain"},{"en":"Bubbly Fountain"},{"en":"Magma Fountain"},{"en":"Iron Figure"},{"en":"Machalite Figure"},{"en":"Dragonite Figure"}],[{"en":"Model Sandskiff"},{"en":"Model Airship"},{"en":"Model Piggieship"},{"en":"Guildie (Red)"},{"en":"Guildie (Green)"},{"en":"Guildie (Blue)"}]],"goods":[{"items":[[153,2]],"pts":20},{"items":[[99,2]],"pts":20},{"items":[[151,2]],"pts":20},{"items":[[564,1]],"pts":20},{"items":[[337,1]],"pts":20},{"items":[[321,2]],"pts":30},{"items":[[306,2]],"pts":30},{"items":[[149,1]],"pts":30},{"items":[[327,2]],"pts":30},{"items":[[447,2]],"pts":30},{"items":[[328,1]],"pts":35},{"items":[[154,1]],"pts":35},{"items":[[150,1]],"pts":40},{"items":[[338,1]],"pts":40},{"items":[[341,2]],"pts":40},{"items":[[140,2]],"pts":40},{"items":[[602,1]],"pts":40},{"items":[[227,1]],"pts":40},{"items":[[450,1]],"pts":50},{"items":[[564,4]],"pts":50},{"items":[[550,1]],"pts":50},{"items":[[421,1]],"pts":60},{"items":[[420,1]],"pts":60},{"items":[[293,1]],"pts":60},{"items":[[275,1]],"pts":60},{"items":[[330,1],[107,1]],"pts":30},{"items":[[100,2],[354,1]],"pts":35},{"items":[[305,2],[304,2]],"pts":35},{"items":[[563,1],[136,2]],"pts":35},{"items":[[560,1],[562,2]],"pts":40},{"items":[[400,1],[145,2]],"pts":40},{"items":[[322,1],[119,2]],"pts":40},{"items":[[149,1],[137,2]],"pts":40},{"items":[[544,1],[154,1]],"pts":45},{"items":[[448,2],[447,2]],"pts":45},{"items":[[101,2],[100,2]],"pts":45},{"items":[[104,2],[214,1]],"pts":50},{"items":[[150,1],[120,1]],"pts":50},{"items":[[550,1],[552,1]],"pts":50}],"items":{"99":{"en":"Iron Ore"},"100":{"en":"Earth Crystal"},"101":{"en":"Machalite Ore"},"104":{"en":"Pelagicite Ore"},"107":{"en":"Ice Crystal"},"119":{"en":"Gluehopper"},"120":{"en":"Killer Beetle"},"136":{"en":"Hot Pepper"},"137":{"en":"Cactus Flower"},"140":{"en":"Unknown Skull"},"145":{"en":"Exciteshroom"},"149":{"en":"Black Pearl"},"150":{"en":"Jumbo Pearl"},"151":{"en":"Broken Shell"},"153":{"en":"Monster Bone S"},"154":{"en":"Monster Bone M"},"214":{"en":"Glutton Tuna"},"227":{"en":"Saturnian"},"275":{"en":"Rathian Shell"},"293":{"en":"Poison Sac"},"304":{"en":"Bird Wyvern Fang"},"305":{"en":"Jaggi Hide"},"306":{"en":"Jaggi Scale"},"321":{"en":"Hydro Hide"},"322":{"en":"Immature Sponge"},"327":{"en":"Armor Sphere"},"328":{"en":"Armor Sphere+"},"330":{"en":"Warm Pelt"},"337":{"en":"Kelbi Horn"},"338":{"en":"Blue Kelbi Horn"},"341":{"en":"Monster Fluid"},"354":{"en":"Snakebee Larva"},"400":{"en":"Altaroth Stomach"},"420":{"en":"King's Frill"},"421":{"en":"Fertile Mud"},"447":{"en":"Aquaglow Jewel"},"448":{"en":"Sunspire Jewel"},"450":{"en":"Lazurite Jewel"},"544":{"en":"Rhenoplos Shell"},"550":{"en":"Sleep Sac"},"552":{"en":"Baggi Hide"},"560":{"en":"Big Fin"},"562":{"en":"Sharpened Fang"},"563":{"en":"Velvety Hide"},"564":{"en":"Giggi Stinger"},"602":{"en":"Sharqskin"}},"dice":[[30,20,50,-5,20,-10,0,0],[25,30,45,-5,30,-15,0,0],[25,10,30,5,45,-5,0,0],[25,20,30,10,45,-10,0,0],[100,0,100,0,100,0,0,0],[20,5,60,0,20,-5,0,0]],"bonus_kind":[[[60,0],[20,1],[10,2],[0,3],[10,4]],[[50,0],[20,1],[10,2],[10,3],[10,4]]]}
+''')
 WHAT_RULE = ('When a genre reaches 100 points you get the furnishing shown. It is already decided and does '
              'not change until you collect it.')
 WHAT_DUP = '%s: the next one is a duplicate. Collect it anyway, once: only then the game picks another.'
