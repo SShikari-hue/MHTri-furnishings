@@ -1,0 +1,829 @@
+{
+ "genres": [
+  {
+   "it": "Artigianato",
+   "en": "Crafts"
+  },
+  {
+   "it": "Arte",
+   "en": "Art"
+  },
+  {
+   "it": "Scultura",
+   "en": "Sculpture"
+  },
+  {
+   "it": "Cimeli",
+   "en": "Curios"
+  }
+ ],
+ "furn": [
+  [
+   {
+    "it": "Arr. Corno Kelbi",
+    "en": "Kelbi Horn Objet"
+   },
+   {
+    "it": "Arr. Corno cont.",
+    "en": "Twstd Horn Objet"
+   },
+   {
+    "it": "Arr. Zanna Mohr.",
+    "en": "MohranFang Objet"
+   },
+   {
+    "it": "Piggie",
+    "en": "Piggie"
+   },
+   {
+    "it": "Eggie Piggie",
+    "en": "Eggie Piggie"
+   },
+   {
+    "it": "Rath Piggie",
+    "en": "Rath Piggie"
+   }
+  ],
+  [
+   {
+    "it": "Pianta arenaria",
+    "en": "Sandstone Plant"
+   },
+   {
+    "it": "Pianta di palude",
+    "en": "Marshland Plant"
+   },
+   {
+    "it": "Pianta bucaneve",
+    "en": "Snowflake Plant"
+   },
+   {
+    "it": "Lampada fungo",
+    "en": "Prismshroom Lamp"
+   },
+   {
+    "it": "Lampada Qurupeco",
+    "en": "Qurupeco Lamp"
+   },
+   {
+    "it": "Lampada Gobul",
+    "en": "Sirensea Lamp"
+   }
+  ],
+  [
+   {
+    "it": "Fontana oceanica",
+    "en": "Oceanic Fountain"
+   },
+   {
+    "it": "Fontana bolle",
+    "en": "Bubbly Fountain"
+   },
+   {
+    "it": "Fontana magma",
+    "en": "Magma Fountain"
+   },
+   {
+    "it": "Statua in ferro",
+    "en": "Iron Figure"
+   },
+   {
+    "it": "Statua machalite",
+    "en": "Machalite Figure"
+   },
+   {
+    "it": "Statua dragonite",
+    "en": "Dragonite Figure"
+   }
+  ],
+  [
+   {
+    "it": "Mod. solcadune",
+    "en": "Model Sandskiff"
+   },
+   {
+    "it": "Mod. aeronave",
+    "en": "Model Airship"
+   },
+   {
+    "it": "Mod. Piggienave",
+    "en": "Model Piggieship"
+   },
+   {
+    "it": "Gildie (Rossa)",
+    "en": "Guildie (Red)"
+   },
+   {
+    "it": "Gildie (Verde)",
+    "en": "Guildie (Green)"
+   },
+   {
+    "it": "Gildie (Blu)",
+    "en": "Guildie (Blue)"
+   }
+  ]
+ ],
+ "goods": [
+  {
+   "items": [
+    [
+     153,
+     2
+    ]
+   ],
+   "pts": 20
+  },
+  {
+   "items": [
+    [
+     99,
+     2
+    ]
+   ],
+   "pts": 20
+  },
+  {
+   "items": [
+    [
+     151,
+     2
+    ]
+   ],
+   "pts": 20
+  },
+  {
+   "items": [
+    [
+     564,
+     1
+    ]
+   ],
+   "pts": 20
+  },
+  {
+   "items": [
+    [
+     337,
+     1
+    ]
+   ],
+   "pts": 20
+  },
+  {
+   "items": [
+    [
+     321,
+     2
+    ]
+   ],
+   "pts": 30
+  },
+  {
+   "items": [
+    [
+     306,
+     2
+    ]
+   ],
+   "pts": 30
+  },
+  {
+   "items": [
+    [
+     149,
+     1
+    ]
+   ],
+   "pts": 30
+  },
+  {
+   "items": [
+    [
+     327,
+     2
+    ]
+   ],
+   "pts": 30
+  },
+  {
+   "items": [
+    [
+     447,
+     2
+    ]
+   ],
+   "pts": 30
+  },
+  {
+   "items": [
+    [
+     328,
+     1
+    ]
+   ],
+   "pts": 35
+  },
+  {
+   "items": [
+    [
+     154,
+     1
+    ]
+   ],
+   "pts": 35
+  },
+  {
+   "items": [
+    [
+     150,
+     1
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     338,
+     1
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     341,
+     2
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     140,
+     2
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     602,
+     1
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     227,
+     1
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     450,
+     1
+    ]
+   ],
+   "pts": 50
+  },
+  {
+   "items": [
+    [
+     564,
+     4
+    ]
+   ],
+   "pts": 50
+  },
+  {
+   "items": [
+    [
+     550,
+     1
+    ]
+   ],
+   "pts": 50
+  },
+  {
+   "items": [
+    [
+     421,
+     1
+    ]
+   ],
+   "pts": 60
+  },
+  {
+   "items": [
+    [
+     420,
+     1
+    ]
+   ],
+   "pts": 60
+  },
+  {
+   "items": [
+    [
+     293,
+     1
+    ]
+   ],
+   "pts": 60
+  },
+  {
+   "items": [
+    [
+     275,
+     1
+    ]
+   ],
+   "pts": 60
+  },
+  {
+   "items": [
+    [
+     330,
+     1
+    ],
+    [
+     107,
+     1
+    ]
+   ],
+   "pts": 30
+  },
+  {
+   "items": [
+    [
+     100,
+     2
+    ],
+    [
+     354,
+     1
+    ]
+   ],
+   "pts": 35
+  },
+  {
+   "items": [
+    [
+     305,
+     2
+    ],
+    [
+     304,
+     2
+    ]
+   ],
+   "pts": 35
+  },
+  {
+   "items": [
+    [
+     563,
+     1
+    ],
+    [
+     136,
+     2
+    ]
+   ],
+   "pts": 35
+  },
+  {
+   "items": [
+    [
+     560,
+     1
+    ],
+    [
+     562,
+     2
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     400,
+     1
+    ],
+    [
+     145,
+     2
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     322,
+     1
+    ],
+    [
+     119,
+     2
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     149,
+     1
+    ],
+    [
+     137,
+     2
+    ]
+   ],
+   "pts": 40
+  },
+  {
+   "items": [
+    [
+     544,
+     1
+    ],
+    [
+     154,
+     1
+    ]
+   ],
+   "pts": 45
+  },
+  {
+   "items": [
+    [
+     448,
+     2
+    ],
+    [
+     447,
+     2
+    ]
+   ],
+   "pts": 45
+  },
+  {
+   "items": [
+    [
+     101,
+     2
+    ],
+    [
+     100,
+     2
+    ]
+   ],
+   "pts": 45
+  },
+  {
+   "items": [
+    [
+     104,
+     2
+    ],
+    [
+     214,
+     1
+    ]
+   ],
+   "pts": 50
+  },
+  {
+   "items": [
+    [
+     150,
+     1
+    ],
+    [
+     120,
+     1
+    ]
+   ],
+   "pts": 50
+  },
+  {
+   "items": [
+    [
+     550,
+     1
+    ],
+    [
+     552,
+     1
+    ]
+   ],
+   "pts": 50
+  }
+ ],
+ "items": {
+  "99": {
+   "it": "Minerale ferro",
+   "en": "Iron Ore"
+  },
+  "100": {
+   "it": "Cristallo terra",
+   "en": "Earth Crystal"
+  },
+  "101": {
+   "it": "Min. Machalite",
+   "en": "Machalite Ore"
+  },
+  "104": {
+   "it": "Min. Pelagicite",
+   "en": "Pelagicite Ore"
+  },
+  "107": {
+   "it": "Crist. ghiaccio",
+   "en": "Ice Crystal"
+  },
+  "119": {
+   "it": "Cavall. adesiva",
+   "en": "Gluehopper"
+  },
+  "120": {
+   "it": "Scar. assassino",
+   "en": "Killer Beetle"
+  },
+  "136": {
+   "it": "Peperoncino",
+   "en": "Hot Pepper"
+  },
+  "137": {
+   "it": "Fiore di cactus",
+   "en": "Cactus Flower"
+  },
+  "140": {
+   "it": "Teschio ignoto",
+   "en": "Unknown Skull"
+  },
+  "145": {
+   "it": "Fungo stimolante",
+   "en": "Exciteshroom"
+  },
+  "149": {
+   "it": "Perla nera",
+   "en": "Black Pearl"
+  },
+  "150": {
+   "it": "Perla gigante",
+   "en": "Jumbo Pearl"
+  },
+  "151": {
+   "it": "Corazza rotta",
+   "en": "Broken Shell"
+  },
+  "153": {
+   "it": "Osso mostro pic.",
+   "en": "Monster Bone S"
+  },
+  "154": {
+   "it": "Osso mostro med.",
+   "en": "Monster Bone M"
+  },
+  "214": {
+   "it": "Tonno-ghiottone",
+   "en": "Glutton Tuna"
+  },
+  "227": {
+   "it": "Saturniano",
+   "en": "Saturnian"
+  },
+  "275": {
+   "it": "Corazza Rathian",
+   "en": "Rathian Shell"
+  },
+  "293": {
+   "it": "Sacca di Veleno",
+   "en": "Poison Sac"
+  },
+  "304": {
+   "it": "Zanna ucc wyvern",
+   "en": "Bird Wyvern Fang"
+  },
+  "305": {
+   "it": "Pelle di Jaggi",
+   "en": "Jaggi Hide"
+  },
+  "306": {
+   "it": "Scaglia di Jaggi",
+   "en": "Jaggi Scale"
+  },
+  "321": {
+   "it": "Pelle acquatica",
+   "en": "Hydro Hide"
+  },
+  "322": {
+   "it": "Spugna giovane",
+   "en": "Immature Sponge"
+  },
+  "327": {
+   "it": "Sfera-armatura",
+   "en": "Armor Sphere"
+  },
+  "328": {
+   "it": "Sfera-armatura+",
+   "en": "Armor Sphere+"
+  },
+  "330": {
+   "it": "Pelle calda",
+   "en": "Warm Pelt"
+  },
+  "337": {
+   "it": "Corno di Kelbi",
+   "en": "Kelbi Horn"
+  },
+  "338": {
+   "it": "Corno Kelbi blu",
+   "en": "Blue Kelbi Horn"
+  },
+  "341": {
+   "it": "Fluido di mostro",
+   "en": "Monster Fluid"
+  },
+  "354": {
+   "it": "Larva serpente",
+   "en": "Snakebee Larva"
+  },
+  "400": {
+   "it": "Stomaco Altaroth",
+   "en": "Altaroth Stomach"
+  },
+  "420": {
+   "it": "Collare regale",
+   "en": "King's Frill"
+  },
+  "421": {
+   "it": "Fango fertile",
+   "en": "Fertile Mud"
+  },
+  "447": {
+   "it": "Gioiello Aqualux",
+   "en": "Aquaglow Jewel"
+  },
+  "448": {
+   "it": "Gll Lucedisol",
+   "en": "Sunspire Jewel"
+  },
+  "450": {
+   "it": "Gll Lazurite",
+   "en": "Lazurite Jewel"
+  },
+  "544": {
+   "it": "Coraz. Rhenoplos",
+   "en": "Rhenoplos Shell"
+  },
+  "550": {
+   "it": "Sacca soporifera",
+   "en": "Sleep Sac"
+  },
+  "552": {
+   "it": "Pelle di Baggi",
+   "en": "Baggi Hide"
+  },
+  "560": {
+   "it": "Grossa pinna",
+   "en": "Big Fin"
+  },
+  "562": {
+   "it": "Zanna affilata",
+   "en": "Sharpened Fang"
+  },
+  "563": {
+   "it": "Pelle vellutata",
+   "en": "Velvety Hide"
+  },
+  "564": {
+   "it": "Aculeo di Giggi",
+   "en": "Giggi Stinger"
+  },
+  "602": {
+   "it": "Pelle di Sharq",
+   "en": "Sharqskin"
+  }
+ },
+ "dice": [
+  [
+   30,
+   20,
+   50,
+   -5,
+   20,
+   -10,
+   0,
+   0
+  ],
+  [
+   25,
+   30,
+   45,
+   -5,
+   30,
+   -15,
+   0,
+   0
+  ],
+  [
+   25,
+   10,
+   30,
+   5,
+   45,
+   -5,
+   0,
+   0
+  ],
+  [
+   25,
+   20,
+   30,
+   10,
+   45,
+   -10,
+   0,
+   0
+  ],
+  [
+   100,
+   0,
+   100,
+   0,
+   100,
+   0,
+   0,
+   0
+  ],
+  [
+   20,
+   5,
+   60,
+   0,
+   20,
+   -5,
+   0,
+   0
+  ]
+ ],
+ "bonus_kind": [
+  [
+   [
+    60,
+    0
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    10,
+    4
+   ]
+  ],
+  [
+   [
+    50,
+    0
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    10,
+    4
+   ]
+  ]
+ ]
+}
