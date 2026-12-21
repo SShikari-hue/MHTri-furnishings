@@ -12,7 +12,12 @@ import ui_kit
 TEXT = {
     'it': {
         'genre': 'Genere', 'next': 'Prossimo arredo', 'new': 'NUOVO', 'dup': 'DOPPIONE', 'done': 'COMPLETO',
-        'owned': '%d di 6 posseduti', 'points': '%d / 100 punti', 'incoming': '+%d in arrivo',
+        'elsewhere': ' · +%d altrove', 'got': 'GIÀ OTTENUTO',
+        'got_sub': 'Ce l\'hai già, preso in altro modo (es. al mercantile): conta già per l\'award. '
+                   'Ritirarlo qui lo aggiunge solo alla lista del Decor Center.',
+        'award': 'Award degli arredi: ne hai %d su 24, ne servono %d (vale qualsiasi provenienza).',
+        'award_done': 'Award degli arredi: ne hai %d su 24, ne servono %d: award raggiunto.',
+        'owned': '%d di 6 dal Decor Center', 'points': '%d / 100 punti', 'incoming': '+%d in arrivo',
         'changed': 'appena cambiato', 'all_owned': 'Hai già tutti e 6 gli arredi di questo genere.',
         'research': 'Ricerca in corso: %s. Mancano %d missioni online.',
         'research_done': 'Ricerca finita: passa dal Decor Center per ritirare i punti.',
@@ -38,7 +43,12 @@ TEXT = {
     },
     'en': {
         'genre': 'Genre', 'next': 'Next furnishing', 'new': 'NEW', 'dup': 'DUPLICATE', 'done': 'COMPLETE',
-        'owned': '%d of 6 owned', 'points': '%d / 100 points', 'incoming': '+%d incoming',
+        'elsewhere': ' · +%d elsewhere', 'got': 'ALREADY HAVE IT',
+        'got_sub': 'You already have it, obtained another way (e.g. from the trader): it already counts for '
+                   'the award. Collecting it here only adds it to the Decor Center list.',
+        'award': 'Furnishings award: you have %d of 24, it takes %d (any source counts).',
+        'award_done': 'Furnishings award: you have %d of 24, it takes %d: award reached.',
+        'owned': '%d of 6 from the Decor Center', 'points': '%d / 100 points', 'incoming': '+%d incoming',
         'changed': 'just changed', 'all_owned': 'You already own all 6 furnishings of this genre.',
         'research': 'Research in progress: %s. %d online quests to go.',
         'research_done': 'Research finished: visit the Decor Center to collect the points.',
@@ -109,6 +119,9 @@ class FurnishingsApp(ui_kit.SaveApp):
             self.t('research_done') if r else None
         if status:
             ttk.Label(parent, text=status, font=self.F['bold'], foreground=C['sea']).pack(anchor='w', pady=(0, 8))
+        aw = v['award']
+        ttk.Label(parent, text=self.t('award_done' if aw['done'] else 'award', aw['have'], aw['need']),
+                  style='Muted.TLabel').pack(anchor='w', pady=(0, 8))
 
         card = self.card(parent, pad=0)
         card.pack(fill='x')
@@ -126,7 +139,8 @@ class FurnishingsApp(ui_kit.SaveApp):
             name = ttk.Frame(left, style='Card.TFrame', borderwidth=0)
             name.pack(anchor='w', fill='x')
             ttk.Label(name, text=e['genre'], style='H2.TLabel').pack(side='left')
-            ttk.Label(name, text='  ' + self.t('owned', e['owned']), style='CardMuted.TLabel').pack(side='left')
+            owned = self.t('owned', e['owned']) + (self.t('elsewhere', e['elsewhere']) if e['elsewhere'] else '')
+            ttk.Label(left, text=owned, style='CardMuted.TLabel').pack(anchor='w')
             bar = ttk.Progressbar(left, maximum=100, value=min(100, e['points']), length=180,
                                   style='Bar.Horizontal.TProgressbar')
             bar.pack(anchor='w', pady=(6, 2), fill='x')
@@ -144,12 +158,13 @@ class FurnishingsApp(ui_kit.SaveApp):
             if e['complete']:
                 self.badge(top, self.t('done'), 'muted').pack(side='left', padx=10)
             else:
-                self.badge(top, self.t('dup') if e['dup'] else self.t('new'), 'bad' if e['dup'] else 'ok').pack(
-                    side='left', padx=10)
+                tag, col = ('dup', 'bad') if e['dup'] else ('got', 'sea') if e['next_elsewhere'] else ('new', 'ok')
+                self.badge(top, self.t(tag), col).pack(side='left', padx=10)
             if prev and prev[g] != s['reward'][g]:
                 self.badge(top, self.t('changed'), 'accent').pack(side='left')
-            sub = self.t('all_owned') if e['complete'] else self.t('reach', e['next']) if e['reaches'] else None
-            if sub:
+            subs = [self.t('all_owned') if e['complete'] else self.t('reach', e['next']) if e['reaches'] else None,
+                    self.t('got_sub') if e['next_elsewhere'] else None]
+            for sub in filter(None, subs):
                 ttk.Label(right, text=sub, style='CardMuted.TLabel', wraplength=360).pack(anchor='w', pady=(4, 0))
 
         self.render_offers(parent, v)

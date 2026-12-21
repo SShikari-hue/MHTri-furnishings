@@ -25,6 +25,9 @@ _EMBEDDED = {
     'furnishings_core': r'''import struct
 T = 21104
 OWNED = 21128
+SEEN = 19160
+FURN0 = 513
+AWARD_NEED = 20
 LWB = {'eu': 2155441472, 'us': 2155441472 - 9408}
 NSLOT = 4
 
@@ -34,10 +37,14 @@ def char_name(block):
         return None
     return b.decode('latin-1')
 
+def seen_mask(block):
+    words = struct.unpack('>30I', block[SEEN:SEEN + 120])
+    return sum((1 << k for k in range(24) if words[(FURN0 + k) // 32] >> (FURN0 + k & 31) & 1))
+
 def parse(block):
     t = block[T:T + 24]
     vy = t[6] - 256 if t[6] > 127 else t[6]
-    return {'slot': t[0], 'gain': t[1], 'bslot': t[2], 'bgain': t[3], 'voyage': vy, 'seed04': struct.unpack('>H', t[4:6])[0], 'seed10': list(struct.unpack('>4H', t[16:24])), 'reward': list(t[8:12]), 'points': list(t[12:16]), 'owned': struct.unpack('>I', block[OWNED:OWNED + 4])[0], 'name': char_name(block)}
+    return {'slot': t[0], 'gain': t[1], 'bslot': t[2], 'bgain': t[3], 'voyage': vy, 'seed04': struct.unpack('>H', t[4:6])[0], 'seed10': list(struct.unpack('>4H', t[16:24])), 'reward': list(t[8:12]), 'points': list(t[12:16]), 'owned': struct.unpack('>I', block[OWNED:OWNED + 4])[0], 'seen': seen_mask(block), 'name': char_name(block)}
 
 def from_block(block):
     return parse(block)
@@ -125,11 +132,12 @@ def view(s, D, lang='en'):
     for g in range(NSLOT):
         j = s['reward'][g] if s['reward'][g] < 6 else 0
         mask = s['owned'] >> g * 6 & 63
+        other = s['seen'] >> g * 6 & 63 & ~mask
         owned = bin(mask).count('1')
         complete = owned == 6
         dup = bool(mask >> j & 1) and (not complete)
         pts = s['points'][g]
-        genres.append({'genre': gname(g), 'owned': owned, 'points': pts, 'pending': pending[g], 'next': D['furn'][g][j][lang], 'next_index': j, 'dup': dup, 'complete': complete, 'reaches': bool(pending[g]) and pts + pending[g] >= 100 and (not complete)})
+        genres.append({'genre': gname(g), 'owned': owned, 'elsewhere': bin(other).count('1'), 'points': pts, 'pending': pending[g], 'next': D['furn'][g][j][lang], 'next_index': j, 'dup': dup, 'next_elsewhere': bool(other >> j & 1) and (not complete), 'complete': complete, 'reaches': bool(pending[g]) and pts + pending[g] >= 100 and (not complete)})
         if dup:
             dups.append(gname(g))
     offer_list = None
@@ -139,7 +147,9 @@ def view(s, D, lang='en'):
         offer_list = []
         for g in range(NSLOT):
             offer_list.append([{'items': [(item(i), q) for i, q in o['items']], 'pts': o['pts'], 'bonus': o['bonus'], 'bonus_to': gname(o['bto']) if o['bonus'] else None} for o in offers(D, s['seed10'][g], g, NSLOT, bk, bs)])
-    return {'research': research, 'genres': genres, 'duplicates': dups, 'offers': offer_list}
+    have = bin((s['seen'] | s['owned']) & 16777215).count('1')
+    award = {'have': have, 'need': AWARD_NEED, 'done': have >= AWARD_NEED}
+    return {'research': research, 'genres': genres, 'duplicates': dups, 'award': award, 'offers': offer_list}
 ''',
     'dolphin_save': r'''import glob, os, re, struct, sys, time
 SAVE_SIZE = 81920
@@ -763,17 +773,25 @@ def show(st, a, src, prev_reward=None):
                   'Research finished: visit the Decor Center to collect the points.', SEA))
         print()
 
-    print(INK('%-13s %-15s %-16s  %s' % ('GENRE', 'OWNED', 'POINTS', 'NEXT FURNISHING'), DIM))
+    aw = v['award']
+    print(INK('Furnishings award: you have %d of 24, it takes %d%s.' % (
+        aw['have'], aw['need'], ': award reached' if aw['done'] else ' (any source counts)'), DIM))
+    print()
+    print(INK('%-13s %-15s %-16s  %s' % ('GENRE', 'DECOR CENTER', 'POINTS', 'NEXT FURNISHING'), DIM))
     for g, e in enumerate(v['genres']):
         pts = '%d / 100' % e['points'] + (' (+%d)' % e['pending'] if e['pending'] else '')
-        tag = INK('COMPLETE', DIM) if e['complete'] else INK('DUPLICATE', RED) if e['dup'] else INK('NEW', GREEN)
+        tag = INK('COMPLETE', DIM) if e['complete'] else INK('DUPLICATE', RED) if e['dup'] else \
+            INK('ALREADY HAVE IT', SEA) if e['next_elsewhere'] else INK('NEW', GREEN)
+        owned = '%d of 6' % e['owned'] + (' +%d else' % e['elsewhere'] if e['elsewhere'] else '')
         changed = INK('  just changed', GOLD) if prev_reward and prev_reward[g] != st['reward'][g] else ''
-        print('%s %-15s %-16s  %s  %s%s' % (INK('%-13s' % e['genre'], BOLD), '%d of 6' % e['owned'], pts,
+        print('%s %-15s %-16s  %s  %s%s' % (INK('%-13s' % e['genre'], BOLD), owned, pts,
                                             INK(e['next'], BOLD), tag, changed))
         if e['complete']:
             print(INK('%47s%s' % ('', 'You already own all 6 furnishings of this genre.'), DIM))
         elif e['reaches']:
             print(INK('%47s%s' % ('', 'collecting reaches 100: you get %s.' % e['next']), DIM))
+        if e['next_elsewhere']:
+            print(INK('%47s%s' % ('', 'Obtained another way (e.g. trader): it already counts for the award.'), DIM))
 
     print()
     print(INK('Decor Center offers', BOLD))

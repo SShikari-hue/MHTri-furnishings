@@ -19,9 +19,21 @@ Everything is in the character block (`Q_UserData`), which is both in the save f
 | `+0x5278` | u8 × 4 | `reward[g]`: index (0-5) of the furnishing genre `g` gives at 100 points |
 | `+0x527C` | u8 × 4 | `points[g]`: points collected per genre |
 | `+0x5280` | u16 × 4 | `seed10[g]`: seed of the offers per genre |
-| `+0x5288` | u32 | furnishings owned: bit `genre * 6 + index` |
+| `+0x4AD8` | u32 × 30 | items ever obtained, any source: bit `id & 31` of word `id / 32` |
+| `+0x5288` | u32 | furnishings collected at the Decor Center: bit `genre * 6 + index` |
 
 Genres: Crafts, Art, Sculpture, Curios; six furnishings each.
+
+## Two records: Decor Center list and award
+
+- `+0x5288` is set only when the Decor Center gives you a furnishing (`lb_quest_screen.cpp`), and the Decor
+  Center's reward list shows only the furnishings with that bit on. One bought from the trader leaves it off.
+- The furnishings are items 513-536 (`513 + genre * 6 + index`). Adding any item to the box sets its bit in
+  `+0x4AD8`, whatever the source.
+- The furnishings award (`lb_award_check_all`, case 21 → `lb_award_box_items_ck(list 1, 20)`) counts the
+  items 513-536 with the `+0x4AD8` bit on: it needs 20 of the 24, from any source. The list is the same in the
+  European and American `main.dol`.
+- On a save whose furnishings all came from the Decor Center the two records match (23 and 23).
 
 ## The next furnishing
 

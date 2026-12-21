@@ -13,7 +13,8 @@ offer. It reads Dolphin's memory **live** while you play; when the game isn't ru
    **Change folder…**: Dolphin's user folder, the `Wii` folder or the folder holding the `data00` files all work.
    If the folder has several saves, pick the one to use. **Choose file…** lets you point at the file directly.
 3. On the left, each genre with its points; on the right, the furnishing it gives at 100 points, marked
-   NEW or DUPLICATE.
+   NEW, DUPLICATE (already collected at the Decor Center) or ALREADY HAVE IT (obtained another way, e.g.
+   from the trader). At the top, your progress towards the furnishings award.
 4. Below, the Decor Center offers of each genre, in the same order as in the game, with the exact percentage
    each one adds (the game only shows a range) and any bonus for another genre. They show up once the
    current research is finished.
@@ -22,6 +23,14 @@ The next furnishing is drawn when you close the "item received" window. To steer
 make a Dolphin save state (Shift+F1) and close the window: in live mode the new next furnishing shows up right
 away. If it says DUPLICATE, load the state (F1) and close the window a moment earlier or later; when it says
 NEW, save in game.
+
+### Decor Center list and award
+
+The game keeps two separate records. The Decor Center's reward list only counts furnishings collected there:
+one bought from the trader stays blank in that list, and the Decor Center can still give it to you. The
+**furnishings award** instead counts every furnishing you ever obtained, from any source, and needs **20 of
+the 24**. The app shows both: per genre, how many come from the Decor Center and how many from elsewhere, and
+the award count at the top.
 
 ## Live or from the save
 

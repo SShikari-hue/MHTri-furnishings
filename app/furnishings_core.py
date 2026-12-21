@@ -4,7 +4,11 @@ Character block (Q_UserData) in the save and in Dolphin's RAM:
   +0x5270 NoteTimer, 0x18 bytes: slot, gain, bonus slot, bonus gain, seed04 (u16), voyage (s8), pad,
           reward[4] (index 0-5 of the furnishing each genre gives at 100 points, already decided),
           points[4], seed10[4] (u16, one per genre: the Decor Center offers)
-  +0x5288 owned furnishings, u32: bit = genre * 6 + index
+  +0x4AD8 items ever obtained, u32[30]: bit (id & 31) of word id / 32, set by any source (Decor Center,
+          trader, ...). The furnishings are items 513-536 (513 + genre * 6 + index).
+  +0x5288 furnishings collected at the Decor Center, u32: bit = genre * 6 + index. Only the Decor Center
+          sets it, and its reward list shows only these.
+The furnishings award counts the items ever obtained: AWARD_NEED of the 24, from any source.
 The next furnishing is drawn (ran_suu(1) % 6) on the frame you close the "item received" window:
 that is where it can be steered, with a Dolphin save state.
 """
@@ -12,6 +16,9 @@ import struct
 
 T = 0x5270
 OWNED = 0x5288
+SEEN = 0x4AD8
+FURN0 = 513                                  # item id of the first furnishing
+AWARD_NEED = 20                              # lb_award_check_all case 21: 20 of items 513-536 obtained
 # lobby_world_block: pointer to the loaded character's Q_UserData, in MEM2.
 # PAL verified in game; NTSC-U derived from the known .sdata shift (PAL = NTSC + 0x24C0), not verified.
 LWB = {'eu': 0x80796D40, 'us': 0x80796D40 - 0x24C0}
@@ -25,13 +32,20 @@ def char_name(block):
     return b.decode('latin-1')
 
 
+def seen_mask(block):
+    """24-bit mask (bit genre * 6 + index) of the furnishings ever obtained, from any source"""
+    words = struct.unpack('>30I', block[SEEN:SEEN + 120])
+    return sum(1 << k for k in range(24) if (words[(FURN0 + k) // 32] >> ((FURN0 + k) & 31)) & 1)
+
+
 def parse(block):
     t = block[T:T + 0x18]
     vy = t[6] - 256 if t[6] > 127 else t[6]
     return {'slot': t[0], 'gain': t[1], 'bslot': t[2], 'bgain': t[3], 'voyage': vy,
             'seed04': struct.unpack('>H', t[4:6])[0], 'seed10': list(struct.unpack('>4H', t[16:24])),
             'reward': list(t[8:12]), 'points': list(t[12:16]),
-            'owned': struct.unpack('>I', block[OWNED:OWNED + 4])[0], 'name': char_name(block)}
+            'owned': struct.unpack('>I', block[OWNED:OWNED + 4])[0], 'seen': seen_mask(block),
+            'name': char_name(block)}
 
 
 def from_block(block):
@@ -123,8 +137,10 @@ def view(s, D, lang='en'):
     """Everything the app and the command line show, from a state: one source for both.
 
     {'research': None | ('running', genre, quests_left) | ('done',),
-     'genres': [{'genre', 'owned', 'points', 'pending', 'next', 'dup', 'complete', 'reaches'}],
+     'genres': [{'genre', 'owned', 'elsewhere', 'points', 'pending', 'next', 'dup', 'next_elsewhere',
+                 'complete', 'reaches'}],
      'duplicates': [genre names whose next furnishing is a duplicate],
+     'award': {'have', 'need', 'done'}: furnishings ever obtained (any source) for the award,
      'offers': None while research runs, else [[{'items': [(name, qty)], 'pts', 'bonus', 'bonus_to'}] * 6] * 4}"""
     gname = lambda g: D['genres'][g][lang]
     pending = [0] * NSLOT
@@ -143,12 +159,14 @@ def view(s, D, lang='en'):
     for g in range(NSLOT):
         j = s['reward'][g] if s['reward'][g] < 6 else 0
         mask = (s['owned'] >> (g * 6)) & 0x3F
+        other = (s['seen'] >> (g * 6)) & 0x3F & ~mask      # obtained another way, not at the Decor Center
         owned = bin(mask).count('1')
         complete = owned == 6
         dup = bool((mask >> j) & 1) and not complete
         pts = s['points'][g]
-        genres.append({'genre': gname(g), 'owned': owned, 'points': pts, 'pending': pending[g],
-                       'next': D['furn'][g][j][lang], 'next_index': j, 'dup': dup, 'complete': complete,
+        genres.append({'genre': gname(g), 'owned': owned, 'elsewhere': bin(other).count('1'), 'points': pts,
+                       'pending': pending[g], 'next': D['furn'][g][j][lang], 'next_index': j, 'dup': dup,
+                       'next_elsewhere': bool((other >> j) & 1) and not complete, 'complete': complete,
                        'reaches': bool(pending[g]) and pts + pending[g] >= 100 and not complete})
         if dup:
             dups.append(gname(g))
@@ -162,4 +180,6 @@ def view(s, D, lang='en'):
             offer_list.append([{'items': [(item(i), q) for i, q in o['items']], 'pts': o['pts'],
                                 'bonus': o['bonus'], 'bonus_to': gname(o['bto']) if o['bonus'] else None}
                                for o in offers(D, s['seed10'][g], g, NSLOT, bk, bs)])
-    return {'research': research, 'genres': genres, 'duplicates': dups, 'offers': offer_list}
+    have = bin((s['seen'] | s['owned']) & 0xFFFFFF).count('1')
+    award = {'have': have, 'need': AWARD_NEED, 'done': have >= AWARD_NEED}
+    return {'research': research, 'genres': genres, 'duplicates': dups, 'award': award, 'offers': offer_list}

@@ -167,17 +167,25 @@ def show(st, a, src, prev_reward=None):
                   'Research finished: visit the Decor Center to collect the points.', SEA))
         print()
 
-    print(INK('%-13s %-15s %-16s  %s' % ('GENRE', 'OWNED', 'POINTS', 'NEXT FURNISHING'), DIM))
+    aw = v['award']
+    print(INK('Furnishings award: you have %d of 24, it takes %d%s.' % (
+        aw['have'], aw['need'], ': award reached' if aw['done'] else ' (any source counts)'), DIM))
+    print()
+    print(INK('%-13s %-15s %-16s  %s' % ('GENRE', 'DECOR CENTER', 'POINTS', 'NEXT FURNISHING'), DIM))
     for g, e in enumerate(v['genres']):
         pts = '%d / 100' % e['points'] + (' (+%d)' % e['pending'] if e['pending'] else '')
-        tag = INK('COMPLETE', DIM) if e['complete'] else INK('DUPLICATE', RED) if e['dup'] else INK('NEW', GREEN)
+        tag = INK('COMPLETE', DIM) if e['complete'] else INK('DUPLICATE', RED) if e['dup'] else \
+            INK('ALREADY HAVE IT', SEA) if e['next_elsewhere'] else INK('NEW', GREEN)
+        owned = '%d of 6' % e['owned'] + (' +%d else' % e['elsewhere'] if e['elsewhere'] else '')
         changed = INK('  just changed', GOLD) if prev_reward and prev_reward[g] != st['reward'][g] else ''
-        print('%s %-15s %-16s  %s  %s%s' % (INK('%-13s' % e['genre'], BOLD), '%d of 6' % e['owned'], pts,
+        print('%s %-15s %-16s  %s  %s%s' % (INK('%-13s' % e['genre'], BOLD), owned, pts,
                                             INK(e['next'], BOLD), tag, changed))
         if e['complete']:
             print(INK('%47s%s' % ('', 'You already own all 6 furnishings of this genre.'), DIM))
         elif e['reaches']:
             print(INK('%47s%s' % ('', 'collecting reaches 100: you get %s.' % e['next']), DIM))
+        if e['next_elsewhere']:
+            print(INK('%47s%s' % ('', 'Obtained another way (e.g. trader): it already counts for the award.'), DIM))
 
     print()
     print(INK('Decor Center offers', BOLD))
