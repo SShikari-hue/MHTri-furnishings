@@ -37,6 +37,7 @@ the award count at the top.
 When Dolphin is running Monster Hunter Tri, the app reads the emulated RAM and refreshes 4 times per second
 (at the top: *● Live from Dolphin*). It never writes to memory. Otherwise it shows the last save and switches to
 live reading as soon as you start the game.
+With several Dolphins open, it uses the one where the game is moving, not one that is paused or frozen.
 
 | System | How it reads memory | Permissions |
 |---|---|---|
