@@ -164,8 +164,13 @@ def _linux_all():
 
 
 def _pick_mem2(m, mem1, candidates):
-    """Dolphin's MEM2 sits 0x10000000 after MEM1 (physical view); otherwise the first readable 64 MiB region."""
-    for b in [mem1 + 0x10000000] + [c for c in candidates if c != mem1 + 0x10000000]:
+    """Dolphin's MEM2 sits 0x10000000 after MEM1 (physical view); otherwise the first readable 64 MiB region.
+
+    Dolphin also maps MEM1 on its own, elsewhere: 0x10000000 after that copy there can be unrelated memory that
+    reads fine (all zeros), so that address only comes first when it really is one of the 64 MiB regions.
+    """
+    near = mem1 + 0x10000000
+    for b in sorted(candidates, key=lambda c: c != near) + ([] if near in candidates else [near]):
         m.base[2] = b
         try:
             m._raw(2, MEM2_SIZE - 4, 4)
@@ -254,9 +259,9 @@ def _win_all():
             if addr >= 1 << 48:
                 break
         m = WinMem(h, None, None)
-        for base, size in regions:
-            if size != MEM1_REGION:
-                continue
+        mem2 = [b for b, s in regions if s == MEM2_SIZE]
+        # first the MEM1 views that have their MEM2 at the expected distance
+        for base in sorted((b for b, s in regions if s == MEM1_REGION), key=lambda b: b + 0x10000000 not in mem2):
             m.base[1] = base
             try:
                 gid = m._raw(1, 0, 6)
@@ -264,7 +269,7 @@ def _win_all():
                 continue
             if gid in GAMES:
                 m.game, m.region = gid, GAMES[gid]
-                _pick_mem2(m, base, [b for b, s in regions if s == MEM2_SIZE])
+                _pick_mem2(m, base, mem2)
                 break
         else:
             k32.CloseHandle(h)
@@ -347,7 +352,7 @@ def _mac_all():
                 continue
             if gid in GAMES:
                 m.game, m.region = gid, GAMES[gid]
-                _pick_mem2(m, base, [b for b, s in regions if s >= MEM2_SIZE and b != base])
+                _pick_mem2(m, base, [base + 0x10000000] + [b for b, s in regions if s >= MEM2_SIZE and b != base])
                 found += 1
                 yield m
                 break

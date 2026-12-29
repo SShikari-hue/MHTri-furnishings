@@ -441,7 +441,8 @@ def _linux_all():
             m.close()
 
 def _pick_mem2(m, mem1, candidates):
-    for b in [mem1 + 268435456] + [c for c in candidates if c != mem1 + 268435456]:
+    near = mem1 + 268435456
+    for b in sorted(candidates, key=lambda c: c != near) + ([] if near in candidates else [near]):
         m.base[2] = b
         try:
             m._raw(2, MEM2_SIZE - 4, 4)
@@ -517,9 +518,8 @@ def _win_all():
             if addr >= 1 << 48:
                 break
         m = WinMem(h, None, None)
-        for base, size in regions:
-            if size != MEM1_REGION:
-                continue
+        mem2 = [b for b, s in regions if s == MEM2_SIZE]
+        for base in sorted((b for b, s in regions if s == MEM1_REGION), key=lambda b: b + 268435456 not in mem2):
             m.base[1] = base
             try:
                 gid = m._raw(1, 0, 6)
@@ -527,7 +527,7 @@ def _win_all():
                 continue
             if gid in GAMES:
                 m.game, m.region = (gid, GAMES[gid])
-                _pick_mem2(m, base, [b for b, s in regions if s == MEM2_SIZE])
+                _pick_mem2(m, base, mem2)
                 break
         else:
             k32.CloseHandle(h)
@@ -601,7 +601,7 @@ def _mac_all():
                 continue
             if gid in GAMES:
                 m.game, m.region = (gid, GAMES[gid])
-                _pick_mem2(m, base, [b for b, s in regions if s >= MEM2_SIZE and b != base])
+                _pick_mem2(m, base, [base + 268435456] + [b for b, s in regions if s >= MEM2_SIZE and b != base])
                 found += 1
                 yield m
                 break
